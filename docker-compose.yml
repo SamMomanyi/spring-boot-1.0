@@ -1,0 +1,22 @@
+services:
+  db:
+    container_name: postgres-spring-boot #shows the container name and image name
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: amigoscode
+      POSTGRES_PASSWORD: password
+      PGDATA: /data/postgres
+    volumes:
+      - db:/data/postgres
+    ports:
+      - "5332:5432"
+    networks:
+      - db
+    restart: unless-stopped
+
+networks: #if you need to different containers to communicate here we use this
+  db:
+    driver: bridge
+
+volumes:
+  db:
