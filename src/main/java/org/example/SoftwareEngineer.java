@@ -1,13 +1,21 @@
 package org.example;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
 //we create a class to store software engineers in spring DATA GPA
-//we right-click then genereate the items
+//to map first annotate with Entity
+@Entity()
 public class SoftwareEngineer {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY) //the ID shoud know be auto cincremented
     private Integer id;
     private String name;
     private List<String> techStack;
@@ -16,6 +24,10 @@ public class SoftwareEngineer {
         this.id = id;
         this.name = name;
         this.techStack = Collections.singletonList(techStack);
+    }
+
+    // Required by JPA (Hibernate will use this)
+    protected SoftwareEngineer() {
     }
 
     public Integer getId(){
